@@ -14,11 +14,12 @@ const insertSurveyResponse = (clientId, susScore, npsScore, course, userId) => {
     )
 }
 
-const insertSurveyAnswer = (responseId, questionId, value) => {
+const insertSurveyAnswer = (responseId, questionId, value = null, text_value = null) => {
     return pool.query(
-        "INSERT INTO survey_answers (response_id, question_id, answer_value) VALUES ($1,$2,$3)",
-        [responseId, questionId, value]
+        "INSERT INTO survey_answers (response_id, question_id, answer_value, text_value) VALUES ($1,$2,$3,$4)",
+        [responseId, questionId, value, text_value]
     )
 }
 
 module.exports = { getSurveyQuestions, insertSurveyResponse, insertSurveyAnswer }
+
